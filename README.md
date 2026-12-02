@@ -28,16 +28,6 @@ Built with developers in mind, Syntax combines a clean interface, customizable a
 4. Launch Carbonslate Syntax.
 
 
-## Technologies
-
-- Electron
-- Monaco Editor
-- JavaScript
-- HTML & CSS
-- Node.js
-- xterm.js
-- Electron Builder
-
 ## Contributing
 
 Syntax is an open-source project. Contributions, bug reports and feature suggestions are welcome.
