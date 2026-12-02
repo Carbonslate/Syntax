@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self';
+                 script-src 'self';
+                 style-src 'self' 'unsafe-inline';
+                 worker-src 'self' blob:;
+                 font-src 'self' data:;
+                 img-src 'self' data:;"
+    />
+    <title>Carbonslate Syntax</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      rel="stylesheet"
+      href="../../node_modules/@xterm/xterm/css/xterm.css"
+    />
+  </head>
+  <body>
+    <header id="titlebar">
+      <div id="native-menubar">
+        <button data-menu="File">File</button>
+        <button data-menu="Edit">Edit</button>
+        <button data-menu="View">View</button>
+        <button data-menu="Selection">Selection</button>
+        <button data-menu="Tools">Tools</button>
+        <button data-menu="Help">Help</button>
+      </div>
+
+      <div id="titlebar-drag"></div>
+    </header>
+    <!-- <div id="toolbar">
+      <button id="open-folder">Open Folder</button>
+      <button id="save-file">Save</button>
+    </div> -->
+    <dialog id="settings-dialog">
+      <div class="settings-header">
+        <h2>Settings</h2>
+        <button id="settings-close">Close</button>
+      </div>
+      <h3>Look & Feel</h3>
+      <div class="setting">
+        <label for="accent-color">Accent Colour</label>
+        <input type="color" id="accent-color" value="#6685b5" />
+      </div>
+
+      <h3>Editor</h3>
+
+      <div class="setting">
+        <label for="setting-theme">Color theme</label>
+        <select id="setting-theme">
+          <option value="carbonslate-dark">Syntax Dark</option>
+          <option value="vs">VSCode Light</option>
+          <option value="hc-black">High Contrast</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <label for="setting-font">Font size</label>
+        <input id="setting-font" type="number" min="8" max="40" value="14" />
+      </div>
+
+      <div class="setting">
+        <label for="setting-tab">Tab size</label>
+        <select id="setting-tab">
+          <option value="2">2 spaces</option>
+          <option value="4">4 spaces</option>
+          <option value="8">8 spaces</option>
+        </select>
+      </div>
+
+      <div class="setting">
+        <label for="setting-wrap">Word wrap</label>
+        <input id="setting-wrap" type="checkbox" />
+      </div>
+
+      <div class="setting">
+        <label for="setting-minimap">Show minimap</label>
+        <input id="setting-minimap" type="checkbox" />
+      </div>
+
+      <button id="settings-save">Save Settings</button>
+    </dialog>
+
+    <div id="workspace">
+      <aside id="sidebar">
+        <div id="sidebar-title">Explorer</div>
+        <div id="workspace-name">No folder opened</div>
+        <div id="file-tree"></div>
+      </aside>
+
+      <main id="editor-area">
+        <div id="editor-tabs" role="tablist"></div>
+
+        <div id="editor-header" hidden></div>
+
+        <div id="welcome-page">
+          <div class="welcome-content">
+            <h1>Welcome back.</h1>
+            <p class="welcome-subtitle">Carbonslate Syntax.</p>
+
+            <div class="welcome-columns">
+              <section>
+                <h2>Recent Workspaces</h2>
+                <p id="welcome-workspace">No folder opened</p>
+                <button id="welcome-explorer"></button>
+              </section>
+            </div>
+          </div>
+        </div>
+
+        <div id="editor" hidden></div>
+        <section id="terminal-panel" hidden>
+          <div id="terminal-toolbar">
+            <span>Terminal — PowerShell</span>
+
+            <div>
+              <button id="terminal-clear">Clear</button>
+              <button id="terminal-close">Close</button>
+            </div>
+          </div>
+
+          <div id="terminal"></div>
+        </section>
+      </main>
+    </div>
+
+    <footer id="statusbar">
+      <span id="status">Ready</span>
+      <span id="language">Plain Text</span>
+    </footer>
+
+    <script src="../../node_modules/@xterm/xterm/lib/xterm.js"></script>
+    <script src="../../node_modules/@xterm/addon-fit/lib/addon-fit.js"></script>
+
+    <script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+    <script src="renderer.js"></script>
+  </body>
+</html>
