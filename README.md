@@ -45,7 +45,7 @@ Syntax is an open-source project. Contributions, bug reports and feature suggest
 Feel free to fork the repository, experiment with the source code and submit pull requests.
 
 - [Report an issue](https://github.com/Carbonslate/Syntax/issues)
-- [Join the discussion](https://github.com/Carbonslate/Syntax/discussions)
+- [Join the discussion](https://github.com/Carbonslate/discussions)
 
 ## License
 
