@@ -1,0 +1,41 @@
+{
+  "name": "carbonslate-syntax",
+  "productName": "Carbonslate Syntax",
+  "version": "1.0.0",
+  "description": "A cross-platform code editor for Windows and macOS.",
+  "main": "dist-electron/main.js",
+  "repository": "https://github.com/Carbonslate/Syntax.git",
+  "author": "Carbonslate",
+  "license": "MIT",
+  "scripts": {
+    "dev": "concurrently -k \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "build": "tsc -b && vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "start": "yarn dev && electron .",
+    "dist": "yarn build && yarn build:electron && electron-builder"
+  },
+  "dependencies": {
+    "@xterm/addon-fit": "^0.11.0",
+    "@xterm/addon-web-links": "^0.12.0",
+    "@xterm/xterm": "^6.0.0",
+    "electron-updater": "^6.8.11",
+    "lucide-react": "^1.96.0",
+    "monaco-editor": "^0.58.0",
+    "node-pty": "^1.1.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "^4.2.1",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "concurrently": "^10.1.0",
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "wait-on": "^9.5.1"
+  }
+}
